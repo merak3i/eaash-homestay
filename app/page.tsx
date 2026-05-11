@@ -6,7 +6,9 @@ import { AuroraButton } from "@/components/ui/aurora-button";
 import BasicCarousel from "@/components/ui/carousel-1";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Phone, ExternalLink, MapPin, Waves, TreePalm, Wind } from "lucide-react";
+import { Phone, ExternalLink, MapPin, Waves, TreePalm, Wind, Bird } from "lucide-react";
+
+const WA_LINK = "https://wa.me/917338151750?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Eaash";
 
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -25,10 +27,10 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
 };
 
 const amenities = [
-  { icon: Waves, label: "Ocean Views", desc: "Wake up to the Arabian Sea" },
-  { icon: TreePalm, label: "Forest Walks", desc: "Coconut groves & forest trails" },
-  { icon: Wind, label: "Sea Breeze", desc: "Natural ventilation, always cool" },
-  { icon: MapPin, label: "Secluded", desc: "Away from crowds, close to nature" },
+  { icon: Waves, label: "5 min to the sea", desc: "Walk through the palms and you're there" },
+  { icon: TreePalm, label: "Coconut groves", desc: "Old trees, filtered light, soft ground" },
+  { icon: Bird, label: "Peacocks & birds", desc: "They wake you up better than any alarm" },
+  { icon: Wind, label: "Coastal air", desc: "No AC needed. Nature handles it." },
 ];
 
 const phoneNumbers = [
@@ -51,17 +53,17 @@ export default function Home() {
           <FadeIn>
             <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-4">The Homestay</p>
             <h2 className="font-serif text-5xl md:text-6xl leading-tight text-teal-50 mb-6">
-              Where the forest<br />meets the sea.
+              Not a resort.<br />A home in the wild.
             </h2>
             <p className="text-teal-200/60 leading-relaxed text-sm md:text-base max-w-md">
-              EAASH is a quiet refuge on the Karnataka coast — surrounded by coconut palms, sea-salt air, and the gentle hush of tidal rhythm. A place to arrive and finally breathe.
+              Eaash sits tucked inside the coastal thickets of Udupi — five minutes on foot from the Arabian Sea. Coconut palms crowd the sky. Peacocks wander the grounds. Birds you don&apos;t know the names of fill the mornings with sound. It&apos;s not a place to &apos;do&apos; things. It&apos;s a place to stop doing them.
             </p>
           </FadeIn>
           <FadeIn delay={0.15}>
             <div className="rounded-2xl overflow-hidden aspect-[4/3]">
               <img
                 src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=800&q=80"
-                alt="Coastal homestay room"
+                alt="Eaash homestay, Udupi"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -73,7 +75,7 @@ export default function Home() {
       <section id="experience" className="px-6 md:px-20 py-16 border-t border-teal-400/10">
         <div className="max-w-5xl mx-auto">
           <FadeIn>
-            <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-12 text-center">The Experience</p>
+            <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-12 text-center">What you get</p>
           </FadeIn>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {amenities.map((a, i) => (
@@ -97,7 +99,7 @@ export default function Home() {
           <FadeIn>
             <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-4">Gallery</p>
             <h2 className="font-serif text-4xl md:text-5xl text-teal-50 mb-12">
-              Glimpses of the coast.
+              See it before you feel it.
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>
@@ -110,13 +112,13 @@ export default function Home() {
       <div className="relative h-[50vh] overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1545579133-99bb5ad189be?w=1600&q=85"
-          alt="Coconut palms at sunset"
+          alt="Coconut palms at the Karnataka coast"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#05120f] via-teal-950/40 to-[#05120f]" />
         <div className="absolute inset-0 flex items-center justify-center">
           <p className="font-serif text-3xl md:text-5xl text-teal-50/90 text-center leading-relaxed px-8 max-w-3xl">
-            &ldquo;Slow down. The tide waits.&rdquo;
+            &ldquo;The ocean is close. The world feels far. That&apos;s the point.&rdquo;
           </p>
         </div>
       </div>
@@ -125,10 +127,13 @@ export default function Home() {
       <section id="contact" className="px-6 md:px-20 py-28 border-t border-teal-400/10">
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
           <FadeIn>
-            <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-4">Find Us</p>
-            <h2 className="font-serif text-5xl md:text-6xl text-teal-50 mb-8 leading-tight">
-              Come stay<br />with us.
+            <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-4">Get in touch</p>
+            <h2 className="font-serif text-5xl md:text-6xl text-teal-50 mb-4 leading-tight">
+              Ready when<br />you are.
             </h2>
+            <p className="text-teal-200/50 text-sm leading-relaxed mb-8 max-w-sm">
+              Message us on WhatsApp to check availability and book your stay. We&apos;ll sort the rest.
+            </p>
             <div className="space-y-5">
               <div className="flex items-start gap-3 text-teal-200/60 text-sm">
                 <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
@@ -147,7 +152,7 @@ export default function Home() {
                 className="flex items-center gap-3 text-teal-200/60 text-sm hover:text-teal-200 transition-colors"
               >
                 <ExternalLink className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>@eaash_homestay</span>
+                <span>@eaash_homestay on Instagram</span>
               </a>
             </div>
           </FadeIn>
@@ -156,16 +161,16 @@ export default function Home() {
             <div className="rounded-2xl overflow-hidden aspect-[4/3]">
               <img
                 src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80"
-                alt="Coastal sunset view"
+                alt="Coastal Karnataka at golden hour"
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="flex justify-center">
               <AuroraButton
-                onClick={() => window.open("tel:+917338151750")}
+                onClick={() => window.open(WA_LINK, "_blank")}
                 glowClassName="from-teal-400 via-cyan-300 to-emerald-400"
               >
-                Call to Book
+                Book on WhatsApp
               </AuroraButton>
             </div>
           </FadeIn>
@@ -177,10 +182,10 @@ export default function Home() {
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="Eaash" className="w-7 h-7 rounded-full object-cover opacity-80" />
+            <img src="/logo.png" alt="Eaash" className="w-7 h-7 rounded-full object-cover opacity-80" />
             <span className="text-teal-200 text-sm tracking-widest font-semibold">EAASH</span>
           </div>
-          <p className="text-teal-400/40 text-xs tracking-widest">Karnataka Coast · India</p>
+          <p className="text-teal-400/40 text-xs tracking-widest">House No 142, Udupi, Karnataka</p>
           <a
             href="https://www.instagram.com/eaash_homestay/"
             target="_blank"
