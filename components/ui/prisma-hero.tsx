@@ -16,8 +16,8 @@ export const CoastalHero = () => {
     <section ref={ref} className="h-screen w-full relative overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1500099817043-86d46000d58f?w=2000&q=90"
-          alt="Coconut palms along the Karnataka coast at dawn"
+          src="https://images.unsplash.com/photo-1641194562628-32a29aa6a8a8?w=2000&q=90"
+          alt="The Karnataka coast at golden hour, Gokarna"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a1815]/40 via-[#0a1815]/10 to-[#0a1815]" />

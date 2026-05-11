@@ -4,28 +4,28 @@ import { Carousel } from "@ark-ui/react/carousel";
 
 const slides = [
   {
-    src: "https://images.unsplash.com/photo-1500099817043-86d46000d58f?w=1400&q=85",
+    src: "https://images.unsplash.com/photo-1629468571441-c556429b074e?w=1400&q=85",
     caption: "Coconut palms at first light",
     no: "01",
   },
   {
-    src: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1400&q=85",
+    src: "https://images.unsplash.com/photo-1668518891186-c07180869132?w=1400&q=85",
     caption: "The Arabian Sea, five minutes away",
     no: "02",
   },
   {
-    src: "https://images.unsplash.com/photo-1518509562904-e7ef99cddc85?w=1400&q=85",
-    caption: "Filtered light through coastal thickets",
+    src: "https://images.unsplash.com/photo-1554787990-fd7a431e3b0a?w=1400&q=85",
+    caption: "Footprints, salt air, slow afternoons",
     no: "03",
   },
   {
-    src: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1400&q=85",
-    caption: "Where the day softens",
+    src: "https://images.unsplash.com/photo-1641192936002-80e89555786f?w=1400&q=85",
+    caption: "Where the day softens — Paradise Beach",
     no: "04",
   },
   {
-    src: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1400&q=85",
-    caption: "Birdsong before breakfast",
+    src: "https://images.unsplash.com/photo-1609737175504-47b793e6d6ea?w=1400&q=85",
+    caption: "Karnataka coast at golden hour",
     no: "05",
   },
 ];

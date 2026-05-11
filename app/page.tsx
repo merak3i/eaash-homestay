@@ -152,8 +152,8 @@ export default function Home() {
         {/* Full bleed image strip */}
         <FadeIn className="relative h-[55vh] md:h-[75vh] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1518509562904-e7ef99cddc85?w=2000&q=90"
-            alt="Coconut grove on the Karnataka coast"
+            src="https://images.unsplash.com/photo-1586078074298-05dca4848695?w=2000&q=90"
+            alt="Coconut palms against the Udupi sky"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--teal-deep)] via-transparent to-transparent" />
@@ -215,8 +215,8 @@ export default function Home() {
         <section id="contact" className="relative">
           <div className="absolute inset-0">
             <img
-              src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=2000&q=85"
-              alt="Coastal Udupi at golden hour"
+              src="https://images.unsplash.com/photo-1590610984984-06f49070a6ed?w=2000&q=85"
+              alt="Aerial view of Udupi beach and palms"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-[var(--teal-deep)]/85 backdrop-blur-[2px]" />
@@ -318,9 +318,15 @@ export default function Home() {
               Karnataka coast · India
             </p>
 
-            <p className="font-mono-tag text-[9px] tracking-[0.25em] uppercase text-[var(--warm-white)]/30 text-center md:text-right">
-              © Eaash, all stays welcome
-            </p>
+            <a
+              href="https://www.instagram.com/eaash_homestay/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center md:justify-end gap-2.5 text-[var(--sand)]/70 hover:text-[var(--sand)] transition-colors"
+            >
+              <IgIcon className="w-4 h-4" />
+              <span className="font-mono-tag text-[10px] tracking-[0.25em] lowercase">@eaash_homestay</span>
+            </a>
           </div>
         </footer>
       </div>
