@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { CosmicParallaxBg } from "./parallax-cosmic-background";
 
 const WA_LINK =
-  "https://wa.me/917338151750?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Eaash";
+  "https://wa.me/918431740835?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Eaash";
 
 export const CoastalHero = () => {
   return (

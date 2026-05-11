@@ -18,7 +18,7 @@ const IgIcon = ({ className = "" }: { className?: string }) => (
 );
 
 const WA_LINK =
-  "https://wa.me/917338151750?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Eaash";
+  "https://wa.me/918431740835?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Eaash";
 
 const FadeIn = ({
   children,
@@ -76,11 +76,7 @@ const day = [
   },
 ];
 
-const phoneNumbers = [
-  "+91 73381 51750",
-  "+91 76191 31750",
-  "+91 72591 81650",
-];
+const phoneNumbers = ["+91 84317 40835"];
 
 export default function Home() {
   return (
