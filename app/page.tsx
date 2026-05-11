@@ -67,7 +67,7 @@ const day = [
   {
     time: "Afternoon",
     hours: "11 — 17",
-    desc: "Banana leaf lunch. A hammock with a book. Cicadas, ceiling fan, the sound of nothing in particular.",
+    desc: "Banana leaf lunch. Lounge with a book. Cicadas, ceiling fan, the sound of nothing in particular.",
   },
   {
     time: "Evening",
