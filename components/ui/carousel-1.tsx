@@ -53,31 +53,56 @@ const coastSlides = [
 
 const houseSlides = [
   {
+    src: "/house-5.jpeg",
+    caption: "The blue house. You’ll recognize it when you see it.",
+    no: "01",
+  },
+  {
+    src: "/house-6.jpeg",
+    caption: "142, Udupi. The one that turns heads on the lane.",
+    no: "02",
+  },
+  {
+    src: "/house-9.jpeg",
+    caption: "The arched window. Morning light pours through. You’ll want to be here when it does.",
+    no: "03",
+  },
+  {
     src: "/house-1.jpeg",
     caption: "The dining room. Teak, tiles, morning light through sheer curtains.",
-    no: "01",
+    no: "04",
   },
   {
     src: "/house-2.jpeg",
     caption: "Heritage archways, carved teak pillars — the house has history.",
-    no: "02",
-  },
-  {
-    src: "/house-3.jpeg",
-    caption: "The sitting room. Settle in. The afternoon is yours.",
-    no: "03",
+    no: "05",
   },
   {
     src: "/house-4.jpeg",
     caption: "A table set for no occasion in particular. That’s the point.",
-    no: "04",
+    no: "06",
+  },
+  {
+    src: "/house-7.jpeg",
+    caption: "Your room. Sea-teal walls, coastal art, the kind of quiet you actually sleep in.",
+    no: "07",
+  },
+  {
+    src: "/house-8.jpeg",
+    caption: "The second bedroom. Warm light, rich colours, ceiling fan turning slowly.",
+    no: "08",
+  },
+  {
+    src: "/house-3.jpeg",
+    caption: "The sitting room. Settle in. The afternoon is yours.",
+    no: "09",
   },
 ];
 
 type Tab = "coast" | "house";
 
 export default function BasicCarousel() {
-  const [active, setActive] = useState<Tab>("coast");
+  const [active, setActive] = useState<Tab>("house");
   const slides = active === "coast" ? coastSlides : houseSlides;
 
   return (
