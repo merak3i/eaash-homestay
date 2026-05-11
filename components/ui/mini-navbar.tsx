@@ -41,7 +41,7 @@ export function Navbar() {
         {/* Logo */}
         <a href="#" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Eaash" className="w-8 h-8 rounded-full object-cover" />
+          <img src="/logo.svg" alt="Eaash" className="w-8 h-8 rounded-full object-cover" />
           <span className="text-teal-100 text-sm font-semibold tracking-widest hidden sm:inline">EAASH</span>
         </a>
 

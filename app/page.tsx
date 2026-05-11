@@ -177,7 +177,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Eaash" className="w-7 h-7 rounded-full object-cover opacity-80" />
+            <img src="/logo.svg" alt="Eaash" className="w-7 h-7 rounded-full object-cover opacity-80" />
             <span className="text-teal-200 text-sm tracking-widest font-semibold">EAASH</span>
           </div>
           <p className="text-teal-400/40 text-xs tracking-widest">Karnataka Coast · India</p>
