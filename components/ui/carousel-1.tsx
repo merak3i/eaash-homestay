@@ -83,19 +83,24 @@ const houseSlides = [
     no: "06",
   },
   {
+    src: "/house-10.jpeg",
+    caption: "Full kitchen. Everything you need. Nothing you don’t.",
+    no: "07",
+  },
+  {
     src: "/house-7.jpeg",
     caption: "Your room. Sea-teal walls, coastal art, the kind of quiet you actually sleep in.",
-    no: "07",
+    no: "08",
   },
   {
     src: "/house-8.jpeg",
     caption: "The second bedroom. Warm light, rich colours, ceiling fan turning slowly.",
-    no: "08",
+    no: "09",
   },
   {
     src: "/house-3.jpeg",
     caption: "The sitting room. Settle in. The afternoon is yours.",
-    no: "09",
+    no: "10",
   },
 ];
 
