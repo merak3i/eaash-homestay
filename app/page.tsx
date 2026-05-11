@@ -2,23 +2,43 @@
 
 import { Navbar } from "@/components/ui/mini-navbar";
 import { CoastalHero } from "@/components/ui/prisma-hero";
-import { AuroraButton } from "@/components/ui/aurora-button";
 import BasicCarousel from "@/components/ui/carousel-1";
+import { Marquee } from "@/components/ui/marquee";
+import { SparklesCore } from "@/components/ui/sparkles";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Phone, ExternalLink, MapPin, Waves, TreePalm, Wind, Bird } from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
 
-const WA_LINK = "https://wa.me/917338151750?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Eaash";
+const IgIcon = ({ className = "" }: { className?: string }) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+  </svg>
+);
 
-const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
+const WA_LINK =
+  "https://wa.me/917338151750?text=Hi%2C%20I%27d%20like%20to%20book%20a%20stay%20at%20Eaash";
+
+const FadeIn = ({
+  children,
+  delay = 0,
+  className = "",
+  y = 32,
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+  y?: number;
+}) => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -26,11 +46,34 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
   );
 };
 
-const amenities = [
-  { icon: Waves, label: "5 min to the sea", desc: "Walk through the palms and you're there" },
-  { icon: TreePalm, label: "Coconut groves", desc: "Old trees, filtered light, soft ground" },
-  { icon: Bird, label: "Peacocks & birds", desc: "They wake you up better than any alarm" },
-  { icon: Wind, label: "Coastal air", desc: "No AC needed. Nature handles it." },
+const SectionLabel = ({ num, label }: { num: string; label: string }) => (
+  <div className="flex items-center gap-3 mb-6">
+    <span className="font-mono-tag text-[10px] tracking-[0.3em] uppercase text-[var(--sand)]/50 tabular">
+      {num}
+    </span>
+    <span className="w-8 h-px bg-[var(--sand)]/25" />
+    <span className="font-mono-tag text-[10px] tracking-[0.3em] uppercase text-[var(--sand)]/80">
+      {label}
+    </span>
+  </div>
+);
+
+const day = [
+  {
+    time: "Morning",
+    hours: "06 — 11",
+    desc: "Filter coffee on the verandah. Peacocks calling. Light filtering through palms. A walk to the sea before the heat.",
+  },
+  {
+    time: "Afternoon",
+    hours: "11 — 17",
+    desc: "Banana leaf lunch. A hammock with a book. Cicadas, ceiling fan, the sound of nothing in particular.",
+  },
+  {
+    time: "Evening",
+    hours: "17 — late",
+    desc: "Golden hour through the thickets. Dinner under stars. The kind of quiet that makes a city sound like a memory.",
+  },
 ];
 
 const phoneNumbers = [
@@ -41,161 +84,246 @@ const phoneNumbers = [
 
 export default function Home() {
   return (
-    <main className="bg-[#05120f] text-teal-50 font-sans overflow-x-hidden">
-      <Navbar />
+    <main className="relative bg-[var(--teal-deep)] text-[var(--warm-white)] overflow-x-hidden">
+      {/* Ambient sparkles background — site-wide */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <SparklesCore
+          id="ambient"
+          background="transparent"
+          particleColor="#e8d9b6"
+          minSize={0.3}
+          maxSize={1.1}
+          particleDensity={28}
+          speed={0.4}
+          className="w-full h-full"
+        />
+      </div>
 
-      {/* Hero */}
-      <CoastalHero />
+      <div className="relative z-10">
+        <Navbar />
+        <CoastalHero />
 
-      {/* About */}
-      <section id="stay" className="px-6 md:px-20 py-28">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <FadeIn>
-            <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-4">The Homestay</p>
-            <h2 className="font-serif text-5xl md:text-6xl leading-tight text-teal-50 mb-6">
-              Not a resort.<br />A home in the wild.
-            </h2>
-            <p className="text-teal-200/60 leading-relaxed text-sm md:text-base max-w-md">
-              Eaash sits tucked inside the coastal thickets of Udupi — five minutes on foot from the Arabian Sea. Coconut palms crowd the sky. Peacocks wander the grounds. Birds you don&apos;t know the names of fill the mornings with sound. It&apos;s not a place to &apos;do&apos; things. It&apos;s a place to stop doing them.
+        {/* 01 — The home */}
+        <section id="stay" className="px-6 md:px-12 py-24 md:py-36 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-12 gap-10 md:gap-16 items-start">
+            <FadeIn className="md:col-span-5 md:sticky md:top-32">
+              <SectionLabel num="01" label="The home" />
+              <h2 className="font-display text-5xl md:text-7xl leading-[0.95] tracking-tight text-[var(--warm-white)] font-light">
+                Not a resort.<br />
+                <em className="italic text-[var(--sand)]">A home in the wild.</em>
+              </h2>
+            </FadeIn>
+
+            <FadeIn delay={0.15} className="md:col-span-7 md:col-start-7 md:pt-4 space-y-6">
+              <p className="text-[var(--warm-white)]/75 text-base md:text-lg leading-[1.7] font-light max-w-lg">
+                Eaash sits tucked inside the coastal thickets of Udupi — five minutes on foot from
+                the Arabian Sea. Coconut palms crowd the sky. Peacocks wander the grounds. Birds you
+                don&apos;t know the names of fill the mornings with sound.
+              </p>
+              <p className="text-[var(--warm-white)]/60 text-base leading-[1.7] font-light max-w-lg">
+                It is not a place to <em className="italic text-[var(--sand)]/90">do</em> things.
+                It is a place to <em className="italic text-[var(--sand)]/90">stop</em> doing them.
+              </p>
+
+              <div className="pt-8 grid grid-cols-3 gap-6 max-w-md border-t border-[var(--sand)]/10">
+                <div className="pt-6">
+                  <p className="font-display text-3xl md:text-4xl text-[var(--sand)] font-light italic">5</p>
+                  <p className="font-mono-tag text-[9px] tracking-[0.25em] uppercase text-[var(--warm-white)]/50 mt-1">
+                    Min to sea
+                  </p>
+                </div>
+                <div className="pt-6">
+                  <p className="font-display text-3xl md:text-4xl text-[var(--sand)] font-light italic">∞</p>
+                  <p className="font-mono-tag text-[9px] tracking-[0.25em] uppercase text-[var(--warm-white)]/50 mt-1">
+                    Bird species
+                  </p>
+                </div>
+                <div className="pt-6">
+                  <p className="font-display text-3xl md:text-4xl text-[var(--sand)] font-light italic">0</p>
+                  <p className="font-mono-tag text-[9px] tracking-[0.25em] uppercase text-[var(--warm-white)]/50 mt-1">
+                    Crowds
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* Full bleed image strip */}
+        <FadeIn className="relative h-[55vh] md:h-[75vh] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1518509562904-e7ef99cddc85?w=2000&q=90"
+            alt="Coconut grove on the Karnataka coast"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--teal-deep)] via-transparent to-transparent" />
+          <div className="absolute inset-0 flex items-end p-6 md:p-12">
+            <p className="font-display italic text-2xl md:text-5xl text-[var(--warm-white)]/90 max-w-2xl leading-tight">
+              &ldquo;The ocean is close.<br />
+              The world feels far.<br />
+              That&apos;s the point.&rdquo;
             </p>
-          </FadeIn>
-          <FadeIn delay={0.15}>
-            <div className="rounded-2xl overflow-hidden aspect-[4/3]">
-              <img
-                src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=800&q=80"
-                alt="Eaash homestay, Udupi"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+          </div>
+        </FadeIn>
 
-      {/* Amenities */}
-      <section id="experience" className="px-6 md:px-20 py-16 border-t border-teal-400/10">
-        <div className="max-w-5xl mx-auto">
+        <Marquee />
+
+        {/* 02 — A day at Eaash */}
+        <section id="day" className="px-6 md:px-12 py-24 md:py-36 max-w-7xl mx-auto">
           <FadeIn>
-            <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-12 text-center">What you get</p>
+            <SectionLabel num="02" label="A day at Eaash" />
+            <h2 className="font-display text-5xl md:text-7xl leading-[0.95] tracking-tight text-[var(--warm-white)] font-light mb-16 md:mb-24 max-w-3xl">
+              The rhythm <em className="italic text-[var(--sand)]">slows.</em> You catch up.
+            </h2>
           </FadeIn>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {amenities.map((a, i) => (
-              <FadeIn key={a.label} delay={i * 0.1}>
-                <div className="flex flex-col items-center text-center p-6 rounded-2xl border border-teal-400/10 bg-teal-400/[0.03] hover:bg-teal-400/[0.07] transition-all duration-300 group">
-                  <div className="w-10 h-10 rounded-full border border-teal-400/30 flex items-center justify-center mb-4 group-hover:border-teal-400/60 transition-all">
-                    <a.icon className="w-4 h-4 text-teal-400" />
+
+          <div className="grid md:grid-cols-3 gap-12 md:gap-16">
+            {day.map((d, i) => (
+              <FadeIn key={d.time} delay={i * 0.12}>
+                <div className="border-t border-[var(--sand)]/15 pt-6">
+                  <div className="flex items-baseline justify-between mb-4">
+                    <h3 className="font-display italic text-3xl md:text-4xl text-[var(--sand)] font-light">
+                      {d.time}
+                    </h3>
+                    <span className="font-mono-tag text-[10px] tracking-[0.2em] uppercase text-[var(--warm-white)]/40 tabular">
+                      {d.hours}
+                    </span>
                   </div>
-                  <p className="text-teal-100 text-sm font-medium mb-1">{a.label}</p>
-                  <p className="text-teal-300/50 text-xs leading-relaxed">{a.desc}</p>
+                  <p className="text-[var(--warm-white)]/70 text-sm md:text-base leading-[1.7] font-light">
+                    {d.desc}
+                  </p>
                 </div>
               </FadeIn>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Gallery */}
-      <section id="gallery" className="px-6 md:px-20 py-28 border-t border-teal-400/10">
-        <div className="max-w-4xl mx-auto">
+        {/* 03 — Gallery */}
+        <section id="gallery" className="px-6 md:px-12 py-24 md:py-32 max-w-7xl mx-auto">
           <FadeIn>
-            <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-4">Gallery</p>
-            <h2 className="font-serif text-4xl md:text-5xl text-teal-50 mb-12">
-              See it before you feel it.
+            <SectionLabel num="03" label="Glimpses" />
+            <h2 className="font-display text-5xl md:text-7xl leading-[0.95] tracking-tight text-[var(--warm-white)] font-light mb-12 md:mb-16">
+              See it before <em className="italic text-[var(--sand)]">you feel it.</em>
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>
             <BasicCarousel />
           </FadeIn>
-        </div>
-      </section>
+        </section>
 
-      {/* Full-bleed quote */}
-      <div className="relative h-[50vh] overflow-hidden">
-        <img
-          src="https://images.unsplash.com/photo-1545579133-99bb5ad189be?w=1600&q=85"
-          alt="Coconut palms at the Karnataka coast"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05120f] via-teal-950/40 to-[#05120f]" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <p className="font-serif text-3xl md:text-5xl text-teal-50/90 text-center leading-relaxed px-8 max-w-3xl">
-            &ldquo;The ocean is close. The world feels far. That&apos;s the point.&rdquo;
-          </p>
-        </div>
-      </div>
-
-      {/* Contact */}
-      <section id="contact" className="px-6 md:px-20 py-28 border-t border-teal-400/10">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
-          <FadeIn>
-            <p className="text-teal-400/70 text-xs tracking-[0.3em] uppercase mb-4">Get in touch</p>
-            <h2 className="font-serif text-5xl md:text-6xl text-teal-50 mb-4 leading-tight">
-              Ready when<br />you are.
-            </h2>
-            <p className="text-teal-200/50 text-sm leading-relaxed mb-8 max-w-sm">
-              Message us on WhatsApp to check availability and book your stay. We&apos;ll sort the rest.
-            </p>
-            <div className="space-y-5">
-              <div className="flex items-start gap-3 text-teal-200/60 text-sm">
-                <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                <span>House No 142, Udupi, Karnataka, India</span>
-              </div>
-              {phoneNumbers.map((p) => (
-                <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="flex items-center gap-3 text-teal-200/60 text-sm hover:text-teal-200 transition-colors">
-                  <Phone className="w-4 h-4 text-teal-400 shrink-0" />
-                  <span>{p}</span>
-                </a>
-              ))}
-              <a
-                href="https://www.instagram.com/eaash_homestay/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-teal-200/60 text-sm hover:text-teal-200 transition-colors"
-              >
-                <ExternalLink className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>@eaash_homestay on Instagram</span>
-              </a>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.15} className="flex flex-col gap-6">
-            <div className="rounded-2xl overflow-hidden aspect-[4/3]">
-              <img
-                src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80"
-                alt="Coastal Karnataka at golden hour"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex justify-center">
-              <AuroraButton
-                onClick={() => window.open(WA_LINK, "_blank")}
-                glowClassName="from-teal-400 via-cyan-300 to-emerald-400"
-              >
-                Book on WhatsApp
-              </AuroraButton>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-teal-400/10 px-6 md:px-20 py-10">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Eaash" className="w-7 h-7 rounded-full object-cover opacity-80" />
-            <span className="text-teal-200 text-sm tracking-widest font-semibold">EAASH</span>
+        {/* 04 — Contact */}
+        <section id="contact" className="relative">
+          <div className="absolute inset-0">
+            <img
+              src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=2000&q=85"
+              alt="Coastal Udupi at golden hour"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-[var(--teal-deep)]/85 backdrop-blur-[2px]" />
           </div>
-          <p className="text-teal-400/40 text-xs tracking-widest">House No 142, Udupi, Karnataka</p>
-          <a
-            href="https://www.instagram.com/eaash_homestay/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-teal-400/50 hover:text-teal-300 transition-colors text-xs tracking-widest"
-          >
-            @eaash_homestay
-          </a>
-        </div>
-      </footer>
+
+          <div className="relative px-6 md:px-12 py-24 md:py-36 max-w-7xl mx-auto">
+            <div className="grid md:grid-cols-12 gap-12 md:gap-16">
+              <FadeIn className="md:col-span-6">
+                <SectionLabel num="04" label="Find your way" />
+                <h2 className="font-display text-5xl md:text-7xl leading-[0.95] tracking-tight text-[var(--warm-white)] font-light mb-8">
+                  Ready when<br />
+                  <em className="italic text-[var(--sand)]">you are.</em>
+                </h2>
+                <p className="text-[var(--warm-white)]/60 text-base md:text-lg leading-[1.7] font-light max-w-md mb-10">
+                  Message us on WhatsApp to check availability. We&apos;ll sort the rest — directions,
+                  meals, anything you need to make the trip simple.
+                </p>
+
+                <a
+                  href={WA_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[var(--sand)] text-[var(--teal-deep)] font-mono-tag text-xs tracking-[0.25em] uppercase font-medium hover:bg-[var(--warm-white)] transition-all duration-300"
+                >
+                  Book on WhatsApp
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="transition-transform duration-300 group-hover:translate-x-1">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </FadeIn>
+
+              <FadeIn delay={0.15} className="md:col-span-5 md:col-start-8 space-y-8">
+                <div>
+                  <p className="font-mono-tag text-[9px] tracking-[0.3em] uppercase text-[var(--sand)]/60 mb-3">
+                    Where
+                  </p>
+                  <p className="flex items-start gap-3 text-[var(--warm-white)]/80 text-base font-light leading-relaxed">
+                    <MapPin className="w-4 h-4 text-[var(--sand)] shrink-0 mt-1.5" />
+                    <span>
+                      Eaash, House No 142<br />
+                      Udupi, Karnataka<br />
+                      India
+                    </span>
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-mono-tag text-[9px] tracking-[0.3em] uppercase text-[var(--sand)]/60 mb-3">
+                    Call
+                  </p>
+                  <div className="space-y-2.5">
+                    {phoneNumbers.map((p) => (
+                      <a
+                        key={p}
+                        href={`tel:${p.replace(/\s/g, "")}`}
+                        className="flex items-center gap-3 text-[var(--warm-white)]/80 hover:text-[var(--sand)] transition-colors text-base font-light"
+                      >
+                        <Phone className="w-4 h-4 text-[var(--sand)] shrink-0" />
+                        <span className="tabular">{p}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="font-mono-tag text-[9px] tracking-[0.3em] uppercase text-[var(--sand)]/60 mb-3">
+                    Follow
+                  </p>
+                  <a
+                    href="https://www.instagram.com/eaash_homestay/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 text-[var(--warm-white)]/80 hover:text-[var(--sand)] transition-colors text-base font-light"
+                  >
+                    <IgIcon className="w-4 h-4 text-[var(--sand)]" />
+                    <span>@eaash_homestay</span>
+                  </a>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="border-t border-[var(--sand)]/10 px-6 md:px-12 py-12">
+          <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 items-center">
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="Eaash" className="w-9 h-9 rounded-full object-cover opacity-90" />
+              <div>
+                <p className="font-display italic text-xl text-[var(--warm-white)]">Eaash</p>
+                <p className="font-mono-tag text-[9px] tracking-[0.25em] uppercase text-[var(--sand)]/50 mt-0.5">
+                  House No 142, Udupi
+                </p>
+              </div>
+            </div>
+
+            <p className="font-mono-tag text-[10px] tracking-[0.3em] uppercase text-[var(--sand)]/50 text-center">
+              Karnataka coast · India
+            </p>
+
+            <p className="font-mono-tag text-[9px] tracking-[0.25em] uppercase text-[var(--warm-white)]/30 text-center md:text-right">
+              © Eaash, all stays welcome
+            </p>
+          </div>
+        </footer>
+      </div>
     </main>
   );
 }
