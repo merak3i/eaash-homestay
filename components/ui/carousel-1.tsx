@@ -110,16 +110,6 @@ export default function BasicCarousel() {
       {/* Toggle */}
       <div className="flex items-center gap-1 mb-8 p-1 rounded-full border border-[var(--sand)]/20 w-fit">
         <button
-          onClick={() => setActive("coast")}
-          className={`px-6 py-2.5 rounded-full font-mono-tag text-[10px] tracking-[0.25em] uppercase transition-all duration-500 ${
-            active === "coast"
-              ? "bg-[var(--sand)] text-[var(--teal-deep)]"
-              : "text-[var(--sand)]/50 hover:text-[var(--sand)]/80"
-          }`}
-        >
-          Where you&apos;ll wander
-        </button>
-        <button
           onClick={() => setActive("house")}
           className={`px-6 py-2.5 rounded-full font-mono-tag text-[10px] tracking-[0.25em] uppercase transition-all duration-500 ${
             active === "house"
@@ -128,6 +118,16 @@ export default function BasicCarousel() {
           }`}
         >
           Where you&apos;ll rest
+        </button>
+        <button
+          onClick={() => setActive("coast")}
+          className={`px-6 py-2.5 rounded-full font-mono-tag text-[10px] tracking-[0.25em] uppercase transition-all duration-500 ${
+            active === "coast"
+              ? "bg-[var(--sand)] text-[var(--teal-deep)]"
+              : "text-[var(--sand)]/50 hover:text-[var(--sand)]/80"
+          }`}
+        >
+          Where you&apos;ll wander
         </button>
       </div>
 
